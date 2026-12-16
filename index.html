@@ -3,51 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src.index.css" />
     <title>Weather Forecast</title>
   </head>
   <body>
-    <header>
-      <form id="search-form">
-        <input
-          type="search"
-          placeholder="Enter a city here"
-          autofocus
-          required
-          class="city-search-box"
-          id="city-search-box"
-        />
-        <input type="submit" value="Search" class="city-search-button" />
-      </form>
-    </header>
-    <main>
-      <div class="weather-forecast-today">
-        <h1 class="city-name" id="city-name">London</h1>
-        <p>
-          <span id="current-date-and-time"></span>
-          <span id="current-weather-description">rainy</span><br /><span
-            id="current-humidity"
-            >Humidity: 85%</span
-          ><span id="current-wind-speed">Wind: 18 km/h</span>
-        </p>
-        <div class="temperature-today">
-          <span id="temperature-value">12</span
-          ><span id="temperature-unit">°C</span>
+    <div class="weather-forecast-app">
+      <header>
+        <form id="search-form">
+          <input
+            type="search"
+            placeholder="Enter a city here"
+            autofocus
+            required
+            class="city-search-box"
+            id="city-search-box"
+          />
+          <input type="submit" value="Search" class="city-search-button" />
+        </form>
+      </header>
+      <main>
+        <div class="weather-forecast-today">
+          <h1 class="city-name" id="city-name">London</h1>
+          <p class="current-details">
+            <span id="current-date-and-time"></span>
+            <span id="current-weather-description">rainy</span><br /><span
+              id="current-humidity"
+              >Humidity: <strong>85%</strong></span
+            ><span id="current-wind-speed">Wind: <strong>18 km/h</strong></span>
+          </p>
+          <div class="temperature-today">
+            <span class="temperature-icon" id="temperature-icon">🌧️</span>
+            <span class="temperature-value" id="temperature-value">12</span
+            ><span class="temperature-unit" id="temperature-unit">°C</span>
+          </div>
         </div>
-      </div>
-    </main>
-    <footer>
-      <p>
-        This project was coded by
-        <a href="https://github.com/RvicH/" target="_blank">Rachel Hilton</a>
-        and is open-sourced on
-        <a href="https://github.com/RvicH/Weather-Forecast-App" target="_blank">
-          GitHub</a
-        >
-        and hosted on
-        <a href="city-centre-weather-forecast.netlify.app" target="_blank"
-          >Netlify</a
-        >
-      </p>
-    </footer>
+      </main>
+      <footer>
+        <p>
+          This project was coded by
+          <a href="https://github.com/RvicH/" target="_blank">Rachel Hilton</a>
+          and is open-sourced on
+          <a
+            href="https://github.com/RvicH/Weather-Forecast-App"
+            target="_blank"
+          >
+            GitHub</a
+          >
+          and hosted on
+          <a href="city-centre-weather-forecast.netlify.app" target="_blank"
+            >Netlify</a
+          >
+        </p>
+      </footer>
+    </div>
   </body>
 </html>
