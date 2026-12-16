@@ -10,6 +10,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/index.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
     <title>Weather Forecast</title>
   </head>
   <body>
@@ -22,7 +23,7 @@
             autofocus
             required
             class="city-search-box"
-            id="city-search-box-id"
+            id="city-search-box"
           />
           <input type="submit" value="Search" class="city-search-button" />
         </form>
@@ -30,7 +31,7 @@
       <main>
         <div class="weather-forecast-today">
           <div>
-            <h1 class="city-name" id="city-name">London</h1>
+            <h1 class="city-name" id="city-name"></h1>
             <p class="current-details">
               <span id="current-date-and-time"></span>
               rainy <br />
@@ -39,7 +40,7 @@
           </div>
           <div class="temperature-today">
             <span class="temperature-icon" id="temperature-icon">🌧️</span>
-            <span class="temperature-value" id="temperature-value">12</span
+            <span class="temperature-value" id="temperature-value"></span
             ><span class="temperature-unit" id="temperature-unit">°C</span>
           </div>
         </div>
@@ -62,5 +63,6 @@
         </p>
       </footer>
     </div>
+    <script src="src/index.js"></script>
   </body>
 </html>
