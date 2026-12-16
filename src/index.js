@@ -1,3 +1,7 @@
+let searchFormElement = document.querySelector("#search-form");
+searchFormElement.addEventListener("submit", searchResults);
+findTemperatureData("London");
+
 function searchResults(event) {
   event.preventDefault();
   let searchInputElement = document.querySelector("#city-search-box");
@@ -18,11 +22,6 @@ function updateTemperature(response) {
   cityElement.innerHTML = response.data.city;
   updatedTemperatureElement.innerHTML = temperature;
 }
-
-let searchFormElement = document.querySelector("#search-form");
-searchFormElement.addEventListener("submit", searchResults);
-
-//searchCity("TBC.value);");
 
 function formatDate(date) {
   let minutes = date.getMinutes();
