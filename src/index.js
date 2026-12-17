@@ -23,6 +23,7 @@ function updateWeatherData(response) {
   let windSeedElement = document.querySelector("#wind-speed");
   let currentDateELement = document.querySelector("#current-date-and-time");
   let currentDate = new Date();
+  let iconElement = document.querySelector("#temperature-icon");
 
   cityElement.innerHTML = response.data.city;
   updatedTemperatureElement.innerHTML = temperature;
@@ -30,6 +31,7 @@ function updateWeatherData(response) {
   humidityElement.innerHTML = Math.round(response.data.temperature.humidity);
   windSeedElement.innerHTML = Math.round(response.data.wind.speed);
   currentDateELement.innerHTML = formatDate(currentDate);
+  iconElement.innerHTML = `<img src="${response.data.condition.icon_url}" class="temperature-icon" />`;
 }
 
 function formatDate(date) {
