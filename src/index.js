@@ -21,12 +21,15 @@ function updateWeatherData(response) {
   let weatherDesriptionElement = document.querySelector("#weather-description");
   let humidityElement = document.querySelector("#humidity");
   let windSeedElement = document.querySelector("#wind-speed");
+  let currentDateELement = document.querySelector("#current-date-and-time");
+  let currentDate = new Date();
 
   cityElement.innerHTML = response.data.city;
   updatedTemperatureElement.innerHTML = temperature;
   weatherDesriptionElement.innerHTML = response.data.condition.description;
   humidityElement.innerHTML = Math.round(response.data.temperature.humidity);
   windSeedElement.innerHTML = Math.round(response.data.wind.speed);
+  currentDateELement.innerHTML = formatDate(currentDate);
 }
 
 function formatDate(date) {
@@ -55,8 +58,3 @@ function formatDate(date) {
   let formattedDay = days[day];
   return `${formattedDay} ${hours}:${minutes}`;
 }
-
-let currentDateELement = document.querySelector("#current-date-and-time");
-let currentDate = new Date();
-
-currentDateELement.innerHTML = formatDate(currentDate);
