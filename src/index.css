@@ -23,7 +23,7 @@ header {
   color: rgba(39, 33, 66, 0.4);
   font-size: 16px;
   padding: 20px;
-  width: 75%;
+  width: 80%;
   border-radius: 6px;
 }
 
@@ -68,9 +68,12 @@ main {
   color: #f65282;
 }
 
+.temperature-today {
+  display: flex;
+}
+
 .temperature-icon {
   position: relative;
-  top: 5px;
   width: 80px;
   height: 80px;
 }
@@ -85,7 +88,7 @@ main {
 .temperature-unit {
   font-size: 28px;
   position: relative;
-  top: -38px;
+  top: -5px;
 }
 
 footer {
