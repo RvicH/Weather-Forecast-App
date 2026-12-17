@@ -69,14 +69,16 @@ main {
 }
 
 .temperature-icon {
-  postion: relative;
-  top: -8px;
-  font-size: 40px;
-  margin-right: 10px;
+  position: relative;
+  top: 5px;
+  width: 80px;
+  height: 80px;
 }
 
 .temperature-value {
   font-size: 80px;
+  line-height: 80px;
+  margin-left: 10px;
   font-weight: bold;
 }
 
