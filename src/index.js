@@ -1,26 +1,27 @@
 let searchFormElement = document.querySelector("#search-form");
 searchFormElement.addEventListener("submit", searchResults);
-findTemperatureData("London");
+findWeatherData("London");
 
 function searchResults(event) {
   event.preventDefault();
   let searchInputElement = document.querySelector("#city-search-box");
-  findTemperatureData(searchInputElement.value);
+  findWeatherData(searchInputElement.value);
 }
 
-function findTemperatureData(city) {
+function findWeatherData(city) {
   let apiKey = "097t4caof3e10bef473c0226af2513ac";
   let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&key=${apiKey}&units=metric`;
-  axios.get(apiUrl).then(updateTemperature);
+  axios.get(apiUrl).then(updateWeatherData);
 }
 
-function updateTemperature(response) {
+function updateWeatherData(response) {
   let cityElement = document.querySelector("#city-name");
   let temperature = Math.round(response.data.temperature.current);
   let updatedTemperatureElement = document.querySelector("#temperature-value");
   let weatherDesriptionElement = document.querySelector("#weather-description");
   let humidityElement = document.querySelector("#humidity");
   let windSeedElement = document.querySelector("#wind-speed");
+
   cityElement.innerHTML = response.data.city;
   updatedTemperatureElement.innerHTML = temperature;
   weatherDesriptionElement.innerHTML = response.data.condition.description;
