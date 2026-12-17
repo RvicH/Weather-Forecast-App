@@ -18,9 +18,14 @@ function updateTemperature(response) {
   let cityElement = document.querySelector("#city-name");
   let temperature = Math.round(response.data.temperature.current);
   let updatedTemperatureElement = document.querySelector("#temperature-value");
-
+  let weatherDesriptionElement = document.querySelector("#weather-description");
+  let humidityElement = document.querySelector("#humidity");
+  let windSeedElement = document.querySelector("#wind-speed");
   cityElement.innerHTML = response.data.city;
   updatedTemperatureElement.innerHTML = temperature;
+  weatherDesriptionElement.innerHTML = response.data.condition.description;
+  humidityElement.innerHTML = Math.round(response.data.temperature.humidity);
+  windSeedElement.innerHTML = Math.round(response.data.wind.speed);
 }
 
 function formatDate(date) {
