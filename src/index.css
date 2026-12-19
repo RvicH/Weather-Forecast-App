@@ -123,6 +123,13 @@ main {
   padding: 0 5px;
 }
 
+.daily-forecast-weather-icon {
+  width: 88px;
+  height: 88px;
+  display: block;
+  margin: 0 auto;
+}
+
 footer {
   border-top: 1px solid #f9f7fe;
   text-align: center;

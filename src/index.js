@@ -32,6 +32,8 @@ function updateWeatherData(response) {
   windSeedElement.innerHTML = Math.round(response.data.wind.speed);
   currentDateELement.innerHTML = formatDate(currentDate);
   iconElement.innerHTML = `<img src="${response.data.condition.icon_url}" class="temperature-icon" />`;
+
+  getFiveDayForecast(response.data.city);
 }
 
 function formatDate(date) {
@@ -59,4 +61,46 @@ function formatDate(date) {
 
   let formattedDay = days[day];
   return `${formattedDay} ${hours}:${minutes}`;
+}
+
+function getFiveDayForecast(city) {
+  let apiKey = "097t4caof3e10bef473c0226af2513ac";
+  let apiUrl = `https://api.shecodes.io/weather/v1/forecast?query=${city}&key=${apiKey}&units=metric`;
+  axios.get(apiUrl).then(displayFiveDayForecast);
+}
+
+function formatDay(timestamp) {
+  let date = new Date(timestamp * 1000);
+  let days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  return days[date.getDay()];
+}
+
+function displayFiveDayForecast(response) {
+  let forecastWeekHTML = "";
+
+  response.data.daily.forEach(function (day, index) {
+    if (index < 5) {
+      forecastWeekHTML =
+        forecastWeekHTML +
+        `
+      <div class="daily-forecast">
+        <div class="daily-forecast-day">${formatDay(day.time)}</div>
+
+        <img src="${day.condition.icon_url}" class="daily-forecast-weather-icon" />
+        <div class="daily-forecast-temperatures">
+          <div class="daily-forecast-temp" id="daily-forecast-maximum">
+            <strong>${Math.round(day.temperature.maximum)}°C</strong>
+          </div>
+          <div class="daily-forecast-temp" id="daily-forecast-minimum">
+            ${Math.round(day.temperature.minimum)}°C</div>
+        </div>
+      </div>
+    `;
+    }
+  });
+
+  let forecastWeekElement = document.querySelector("#forecast-week");
+  forecastWeekElement.innerHTML = forecastWeekHTML;
+  displayFiveDayForecast(forecastWeekHTML);
 }
