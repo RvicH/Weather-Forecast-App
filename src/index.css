@@ -91,6 +91,38 @@ main {
   top: -5px;
 }
 
+.weather-forecast-week {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding: 0px 30px;
+}
+
+.daily-forecast-day {
+  text-align: center;
+  font-size: 16px;
+  line-height: 20px;
+  color: rgba(39, 33, 66, 0.4);
+}
+
+.daily-forecast-weather-icon {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.daily-forecast-temperatures {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  color: #f65282;
+}
+
+.daily-forecast-temp {
+  padding: 0 5px;
+}
+
 footer {
   border-top: 1px solid #f9f7fe;
   text-align: center;
